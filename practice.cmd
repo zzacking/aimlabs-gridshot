@@ -1,5 +1,13 @@
 @echo off
-setlocal
+setlocal DisableDelayedExpansion
 chcp 65001 >nul
-"D:\my_python_training\.venv\Scripts\python.exe" -X utf8 "%~dp0main.py" --practice
-if errorlevel 1 pause
+set "PROJECT_PYTHON=%~dp0.venv\Scripts\python.exe"
+if not exist "%PROJECT_PYTHON%" (
+    echo Project Python environment is missing. Follow the install steps in README.md.
+    pause
+    exit /b 1
+)
+"%PROJECT_PYTHON%" -X utf8 "%~dp0main.py" --practice %*
+set "RESULT=%ERRORLEVEL%"
+if not "%RESULT%"=="0" pause
+exit /b %RESULT%

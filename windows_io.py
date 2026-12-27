@@ -2,6 +2,7 @@
 
 import ctypes as ct
 from ctypes import wintypes as wt
+import os
 from pathlib import Path
 
 import win32api
@@ -10,7 +11,19 @@ import win32process
 import pywintypes
 
 
-GAME = Path(r"D:\Steam\steamapps\common\Aim Lab\AimLab_tb.exe")
+def game_path():
+    configured = os.environ.get("AIMLABS_EXE")
+    if configured:
+        return Path(configured).expanduser().resolve()
+    program_files = Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)"))
+    default = program_files / "Steam/steamapps/common/Aim Lab/AimLab_tb.exe"
+    previous_default = Path(r"D:\Steam\steamapps\common\Aim Lab\AimLab_tb.exe")
+    if not default.is_file() and previous_default.is_file():
+        return previous_default.resolve()
+    return default.resolve()
+
+
+GAME = game_path()
 F6, F8, F10 = 0x75, 0x77, 0x79
 user = ct.WinDLL("user32", use_last_error=True)
 kernel = ct.WinDLL("kernel32", use_last_error=True)

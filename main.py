@@ -156,7 +156,7 @@ def practice(interval, guest=False, trial=0):
     import windows_io as io
     io.physical_coordinates()
     if not io.GAME.is_file():
-        raise ValueError(f"未找到游戏文件 {io.GAME}")
+        raise ValueError(f"未找到游戏文件 {io.GAME}。请按 README 设置 AIMLABS_EXE。")
     params = calibration(guest)
     print("仅用于获准的本地练习。自动操作可能违反游戏条款，请勿用于排行榜。")
     if trial:
